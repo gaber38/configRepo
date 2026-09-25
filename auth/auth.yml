@@ -6,7 +6,7 @@ spring:
     name: auth
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/auth
+    url: jdbc:postgresql://auth-db:5432/auth
     username: "{cipher}9f3cacd07937afe55b0971b1011c464a414e0763eab207c93f75290608c20aa1"
     password: "{cipher}437b7ee644e61a99d7b95a1ffdde6b5c8139b948ba5502f4a82c8b8c06c6bf71"
 
@@ -19,10 +19,26 @@ spring:
         format_sql: true
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: broker1:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  eureka:
+    client:
+      fetchRegistry: true
+      registerWithEureka: true
+      serviceUrl:
+        defaultZone: http://eureka:9091/eureka/
+    instance:
+      preferIpAddress: true
+      lease-renewal-interval-in-seconds: 30
+      lease-expiration-duration-in-seconds: 90
+      metadata-map:
+        name: auth
+        description: authentication microservice
+        version: v1
+        environment: development
 
 management:
   endpoints:
@@ -32,6 +48,8 @@ management:
     health:
       probes:
         enabled: true
+    shutdown:
+      enabled: true
 
   health:
     readiness-state:
