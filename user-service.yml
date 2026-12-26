@@ -13,13 +13,11 @@ management:
     web:
       exposure:
         include: "*"
+    env:
+      show-values: always
   info:
     env:
       enabled: true
-
-spring:
-  application:
-    name: user-service
 
   # ==============================
   # Database Configuration
