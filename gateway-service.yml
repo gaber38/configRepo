@@ -30,7 +30,7 @@ eureka:
     lease-renewal-interval-in-seconds: 30
     lease-expiration-duration-in-seconds: 90
     metadata-map:
-      app-name: User Service
-      description: User management service
+      app-name: gateway Service
+      description: gateway service
       version: 1.0.0
 
